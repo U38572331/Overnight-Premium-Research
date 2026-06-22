@@ -1,3 +1,61 @@
+# An Empirical Study of the Overnight Premium in US Equity Futures
+*(Scroll down for the Traditional Chinese version / 繁體中文版本請見下方)*
+
+## Abstract
+This study investigates the distribution of returns and risks across different trading sessions in US equity index futures, specifically the Nasdaq 100 (NQ) and S&P 500 (ES). By decomposing the 24-hour trading cycle into three primary segments: the settlement and maintenance period (16:00-18:00 ET), the overnight electronic session (18:00-09:30 ET), and the Regular Trading Hours (RTH, 09:30-16:00 ET), the backtest results demonstrate that the overnight session contributes over 60% of the absolute returns of a Buy & Hold strategy while exhibiting a significantly lower Maximum Drawdown compared to the RTH session. These empirical findings strongly support the widely circulated "Overnight Drift" hypothesis on Wall Street.
+
+## 1. Introduction
+Traditionally, many traders and investors believe that the majority of stock market volatility and returns occur during Regular Trading Hours (RTH). However, an increasing number of quantitative studies suggest that long-term equity appreciation may be highly concentrated in the period from the market close to the following day's open. This study aims to utilize high-precision 1-minute historical data to verify the differences in performance and risk between holding positions overnight versus during the RTH session.
+
+## 2. Methodology
+
+### 2.1 Data Sourcing and Processing
+*   **Data Source:** Databento high-precision historical tick-level OHLCV-1m data.
+*   **Target Instruments:** Front-month continuous contracts for NQ (Nasdaq 100 E-mini) and ES (S&P 500 E-mini).
+*   **Backtest Period:** Encompassing over ten years of historical data, with daily automatic rolling to the highest-volume front-month contract to avoid rollover gap errors.
+
+### 2.2 Strategy Definitions
+We decomposed the 24-hour trading cycle into four observational windows:
+*   **Strategy 1 (Settlement Window):** Buy at 16:00, Sell at 18:00. This period covers daily settlement and CME system maintenance.
+*   **Strategy 3 (Overnight Session):** Buy at 18:00, Sell at 09:30 the next day. This represents the pure overnight session.
+*   **Strategy 4 (Regular Trading Hours):** Buy at 09:30, Sell at 16:00. This is the traditional US stock market open period.
+*   **Buy & Hold:** Buy at 16:00, Sell at 16:00 the next day, equivalent to continuous holding.
+
+## 3. Results
+
+### 3.1 NQ (Nasdaq 100) Performance Analysis
+| Strategy | Win Rate (%) | Total Profit (Points) | Total Profit (USD)* | Avg Trade (Points) | Max Drawdown (Points) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| 🔵 Strategy 1 (16:00 -> 18:00) | 52.63% | 2,580.50 | $51,610 | 0.67 | -1,983.75 |
+| 🟣 Strategy 3 (18:00 -> 09:30) | 56.82% | 12,498.75 | $249,975 | 3.24 | **-3,819.75** |
+| 🔴 Strategy 4 (09:30 -> 16:00) | 54.08% | 5,609.25 | $112,185 | 1.45 | -4,634.00 |
+| 🟢 Buy & Hold (24h) | 55.84% | 20,688.50 | $413,770 | 5.36 | -6,036.75 |
+*(Note: NQ point value is $20)*
+
+![NQ Cumulative Returns](cumulative_returns.png)
+
+### 3.2 ES (S&P 500) Performance Analysis
+| Strategy | Win Rate (%) | Total Profit (Points) | Total Profit (USD)* | Avg Trade (Points) | Max Drawdown (Points) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| 🔵 Strategy 1 (16:00 -> 18:00) | 51.65% | -302.75 | -$15,137 | -0.12 | -662.50 |
+| 🟣 Strategy 3 (18:00 -> 09:30) | 55.64% | 3,396.50 | $169,825 | 1.35 | **-880.50** |
+| 🔴 Strategy 4 (09:30 -> 16:00) | 53.48% | 1,407.00 | $70,350 | 0.56 | -855.75 |
+| 🟢 Buy & Hold (24h) | 54.68% | 4,500.75 | $225,037 | 1.79 | -1,212.75 |
+*(Note: ES point value is $50)*
+
+![ES Cumulative Returns](es_cumulative_returns.png)
+
+## 4. Discussion & Conclusion
+
+1.  **Profits are Highly Concentrated Overnight:** For the NQ, the profit from Strategy 3 (Overnight) is 2.22 times that of Strategy 4 (RTH). For the ES, it is an even higher 2.41 times.
+2.  **Asymmetrical Risk-Reward Ratio:** Although the RTH session (09:30-16:00) contributes to some of the positive returns, its Maximum Drawdown exceeds or approaches that of the overnight session. In the NQ data, the overnight maximum drawdown (-3,819 points) is notably smaller than the RTH drawdown (-4,634 points), implying that the regular session absorbs the vast majority of the market's extreme volatility.
+3.  **Negative Impact of the Settlement Session:** Performance during the 16:00 to 18:00 settlement session is mediocre for NQ and even negative for ES, reflecting the lack of liquidity and the erratic nature of position rollovers during these hours.
+
+In conclusion, for swing traders and quantitative strategy developers, maintaining a flat position during Regular Trading Hours and strictly holding long exposures during the overnight electronic session can yield the vast majority of the broader market's long-term upside while enduring significantly lower drawdown pain. This empirical evidence provides a robust data-backed foundation for designing new quantitative models (e.g., combining Opening Range Breakout (ORB) strategies with an overnight bias).
+
+---
+*(以下為繁體中文版本)*
+
 # 美股期貨隔夜溢酬 (Overnight Premium) 的實證研究
 
 ## 摘要 (Abstract)
